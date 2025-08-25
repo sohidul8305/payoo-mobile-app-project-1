@@ -30,10 +30,27 @@ document.getElementById("add-money-btn")
 
 // Cashout Money feature
 document.getElementById("withdraw-btn")
-    .addEventListener("click", function (e) {
-        e.preventDefault()
-        console.log("withdraw successfully")
-    })
+    .addEventListener("click",
+        function (e) {
+            e.preventDefault()
+            const amount = parseInt(document.getElementById("withdraw-amount").value)
+            const availableBalance = parseInt(document.getElementById("available-balance").innerText)
+            const totalNewAvailableBalance = availableBalance - amount
+            console.log(totalNewAvailableBalance)
+
+            document.getElementById("available-balance").innerText =
+                totalNewAvailableBalance
+
+
+            if (agent.length < 11) {
+                alert("please provide valid account number")
+                return;
+            }
+            if (pin !== validpin) {
+                alert("please provide valid pin number")
+                return;
+            }
+        })
 
 // toggling feature
 document.getElementById("add-button").addEventListener("click", function () {
